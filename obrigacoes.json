@@ -171,7 +171,8 @@
         "TCU"
       ]
     ],
-    "prazo": "Anual"
+    "prazo": "Anual",
+    "regra": "eventual"
   },
   {
     "menu": "RELATÓRIOS",
@@ -336,7 +337,8 @@
         "RELATORIOS DE GESTAO"
       ]
     ],
-    "prazo": "Anual"
+    "prazo": "Anual",
+    "regra": "exercicio_anterior"
   },
   {
     "menu": "PRESTAÇÃO DE CONTAS",

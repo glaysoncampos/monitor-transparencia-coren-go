@@ -1,3 +1,4 @@
+from datetime import date
 import unittest
 from unittest.mock import patch
 import monitor
@@ -68,6 +69,68 @@ class MonitorTests(unittest.TestCase):
         html=renderizar(dados)
         self.assertNotIn('<script>',html)
         self.assertIn('&lt;script&gt;',html)
+
+
+    def gestao(self, *titulos):
+        fonte=self.fonte(caminho=['PRESTAÇÃO DE CONTAS','Relatório de Gestão'])
+        fonte['registros']=[dict(fonte['registros'][0],titulo=t) for t in titulos]
+        item={'menu':'PRESTAÇÃO DE CONTAS','obrigacao_pdf':'Relatórios de Gestão','componentes':[['RELATORIO DE GESTAO']],'prazo':'Anual','regra':'exercicio_anterior'}
+        return monitor.avaliar(item,[fonte],2026)
+
+    def test_relatorio_de_gestao_do_exercicio_anterior(self):
+        r=self.gestao('Relatório de Gestão exercício 2025','Relatório de Gestão ano 2024')
+        self.assertEqual(r['status'],'localizado')
+        self.assertEqual(len(r['componentes'][0]['evidencias'][0]['registros']),1)
+
+    def test_relatorio_de_gestao_antigo_nao_basta(self):
+        r=self.gestao('Relatório de Gestão ano 2024')
+        self.assertEqual(r['status'],'nao_identificado')
+        self.assertIn('2024',r['componentes'][0]['ausencia'])
+
+    def test_publicacao_eventual_vai_para_conferencia(self):
+        fonte=self.fonte('Acórdão TCU 854-2025',['RELATÓRIOS','Controle Externo','TCU'])
+        item={'menu':'RELATÓRIOS','obrigacao_pdf':'Controle Externo','componentes':[['TCU']],'prazo':'Anual','regra':'eventual'}
+        self.assertEqual(monitor.avaliar(item,[fonte],2026)['status'],'manual')
+        fonte['registros']=[]
+        self.assertEqual(monitor.avaliar(item,[fonte],2026)['status'],'nao_identificado')
+
+    def test_meses_citados(self):
+        self.assertEqual(monitor.meses_citados('Atas Ref: Julho/2026 a Outubro/2026',2026),{7,8,9,10})
+        self.assertEqual(monitor.meses_citados('CALENDARIO DE EVENTOS_MARÇO 2026',2026),{3})
+        self.assertEqual(monitor.meses_citados('Dezembro 2025',2026),set())
+        self.assertEqual(monitor.meses_citados('Relação 09/2026',2026),{9})
+        self.assertEqual(monitor.meses_citados('Prestação 1º trimestre 2026',2026),set())
+
+    def test_mes_so_e_cobrado_apos_tolerancia(self):
+        self.assertEqual(max(monitor.meses_esperados(2026,date(2026,12,21))),10)
+        self.assertEqual(monitor.meses_esperados(2026,date(2026,1,31)),set())
+        self.assertEqual(len(monitor.meses_esperados(2025,date(2026,12,21))),12)
+
+    def test_meses_faltantes_apenas_em_obrigacao_mensal(self):
+        fonte=self.fonte('Contratos janeiro a março 2026')
+        item={'menu':'LICITAÇÕES','obrigacao_pdf':'Contratos','componentes':[['CONTRATOS']],'prazo':'Mensal'}
+        hoje=date(2026,6,15)
+        self.assertEqual(monitor.avaliar(item,[fonte],2026,hoje)['componentes'][0]['meses_faltantes'],[4])
+        item['prazo']='Quando houver'
+        self.assertEqual(monitor.avaliar(item,[fonte],2026,hoje)['componentes'][0]['meses_faltantes'],[])
+
+    def test_link_na_descricao_do_menu(self):
+        fonte={'caminho':['LEGISLAÇÃO','Portarias','2026','Julho'],'url_original':'#publico/Conteudos?id=9d3af2ee-0e76-4e24-bc78-10d6923c3539',
+               'descricao_menu':'<a href="https://sei.example.org/p?a=1&amp;b=2">Portarias</a>'}
+        with patch('monitor.get_json',return_value={'titulo':'Portarias','texto':'Em constru&ccedil;&atilde;o!'}):
+            r=monitor.coletar_fonte(fonte)
+        self.assertEqual((r['estado'],r['destino']),('manual','https://sei.example.org/p?a=1&b=2'))
+
+    def test_atalhos_da_pagina_inicial(self):
+        config={'habilitarAtalhoDadosAbertos':True,'habilitarAtalhoFAQ':False}
+        with patch('monitor.get_json',return_value=config),patch('monitor.baixar_json',return_value={'paths':{'/a':{}}}):
+            fontes=monitor.coletar_atalhos()
+        self.assertEqual([f['caminho'][0] for f in fontes],['DADOS ABERTOS'])
+        self.assertTrue(fontes[0]['registros'])
+
+    def test_falha_nos_atalhos_nao_vira_ausencia(self):
+        with patch('monitor.get_json',side_effect=OSError('fora do ar')):
+            self.assertEqual({f['estado'] for f in monitor.coletar_atalhos()},{'erro'})
 
 
 if __name__=='__main__':unittest.main()
