@@ -180,7 +180,9 @@ def coletar_fonte(fonte):
     tipo, url, endpoint = resolver_url(fonte['url_original'])
     resultado = dict(fonte, tipo=tipo, url=url, estado='ok', registros=[])
     if not endpoint:
-        resultado.update(estado='manual', motivo='Relatório interativo ou destino externo: selecionar o exercício e conferir o conteúdo.')
+        motivo = ('A página existe, mas exige escolher o período. Abra, selecione os meses e confira.' if tipo == 'relatorio'
+                  else 'Relatório interativo ou destino externo: selecionar o exercício e conferir o conteúdo.')
+        resultado.update(estado='manual', motivo=motivo)
         return resultado
     try:
         dados = get_json(endpoint)
