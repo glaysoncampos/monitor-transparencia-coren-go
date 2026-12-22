@@ -187,4 +187,10 @@ class MonitorTests(unittest.TestCase):
             self.assertIsInstance(item['responsavel_confirmado'],bool)
 
 
+    def test_relatorio_com_filtro_explica_como_conferir(self):
+        r=monitor.coletar_fonte({'caminho':['FINANCEIRO','Relação de Empenhos'],'url_original':'#publico/OrcamentoFinancas?param=24'})
+        self.assertEqual(r['estado'],'manual')
+        self.assertIn('exige escolher o período',r['motivo'])
+
+
 if __name__=='__main__':unittest.main()
