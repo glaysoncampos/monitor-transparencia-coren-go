@@ -7,7 +7,13 @@
         "ORGANOGRAMA"
       ]
     ],
-    "prazo": "Quando houver atualização"
+    "prazo": "Quando houver atualização",
+    "responsaveis": [
+      {
+        "setor": "Gabinete da Presidência"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "INSTITUCIONAL",
@@ -21,7 +27,13 @@
         "REGIMENTO INTERNO COREN-GO"
       ]
     ],
-    "prazo": "Quando houver atualização"
+    "prazo": "Quando houver atualização",
+    "responsaveis": [
+      {
+        "setor": "Gabinete da Presidência"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "INSTITUCIONAL",
@@ -38,7 +50,13 @@
         "PRAZO PARA PRESTACAO DOS SERVICOS"
       ]
     ],
-    "prazo": "Quando houver atualização"
+    "prazo": "Quando houver atualização",
+    "responsaveis": [
+      {
+        "setor": "Setor de Atendimento ao Público"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "INSTITUCIONAL",
@@ -54,7 +72,13 @@
         "ACOES"
       ]
     ],
-    "prazo": "Anual"
+    "prazo": "Anual",
+    "responsaveis": [
+      {
+        "setor": "Gabinete da Presidência"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "INSTITUCIONAL",
@@ -82,7 +106,22 @@
         "PARECERES"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Secretaria",
+        "itens": "atas"
+      },
+      {
+        "setor": "Gabinete da Presidência",
+        "itens": "calendário e agenda"
+      },
+      {
+        "setor": "Câmaras Técnicas",
+        "itens": "pareceres"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "LEGISLAÇÃO",
@@ -99,7 +138,13 @@
         "LEIS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Gabinete da Presidência"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "FINANCEIRO",
@@ -110,7 +155,13 @@
         "BALANCETE"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Divisão de Contabilidade e Orçamento"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "FINANCEIRO",
@@ -125,7 +176,13 @@
         "DESPESAS"
       ]
     ],
-    "prazo": "Trimestral"
+    "prazo": "Trimestral",
+    "responsaveis": [
+      {
+        "setor": "Departamento Financeiro"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "FINANCEIRO",
@@ -136,7 +193,13 @@
         "EMPENHOS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Departamento Financeiro"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "FINANCEIRO",
@@ -147,7 +210,13 @@
         "CENTRO DE CUSTOS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Divisão de Contabilidade e Orçamento"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "RELATÓRIOS",
@@ -160,7 +229,13 @@
         "DOCUMENTOS DESCLASSIFICADOS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Escritório de Gestão da Transparência"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "RELATÓRIOS",
@@ -172,7 +247,13 @@
       ]
     ],
     "prazo": "Anual",
-    "regra": "eventual"
+    "regra": "eventual",
+    "responsaveis": [
+      {
+        "setor": "Controladoria-Geral"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "RELATÓRIOS",
@@ -183,7 +264,13 @@
         "PLANO DE ATIVIDADES DA CONTROLADORIA"
       ]
     ],
-    "prazo": "Semestral"
+    "prazo": "Semestral",
+    "responsaveis": [
+      {
+        "setor": "Controladoria-Geral"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "LICITAÇÕES",
@@ -199,7 +286,13 @@
         "INEXIGIBILIDADE"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Comissão Permanente de Licitação"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "LICITAÇÕES",
@@ -209,7 +302,13 @@
         "CONTRATOS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Assessoria Técnica de Gestão de Contratos"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "LICITAÇÕES",
@@ -219,7 +318,13 @@
         "CONVENIOS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Assessoria Técnica de Gestão de Contratos"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "LICITAÇÕES",
@@ -232,7 +337,18 @@
         "AQUISICOES"
       ]
     ],
-    "prazo": "Quando houver"
+    "prazo": "Quando houver",
+    "responsaveis": [
+      {
+        "setor": "Assessoria Técnica de Obras",
+        "itens": "obras"
+      },
+      {
+        "setor": "Divisão de Materiais e Serviços",
+        "itens": "aquisições"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "VIAGENS",
@@ -242,7 +358,13 @@
         "PASSAGENS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Gabinete da Presidência"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "VIAGENS",
@@ -252,7 +374,13 @@
         "DIARIAS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Departamento Financeiro"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "VIAGENS",
@@ -262,7 +390,13 @@
         "AUXILIO REPRESENTACAO"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Departamento Financeiro"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "GESTÃO DE PESSOAS",
@@ -273,7 +407,13 @@
         "CONTATO PROFISSIONAL"
       ]
     ],
-    "prazo": "Quando houver mudança"
+    "prazo": "Quando houver mudança",
+    "responsaveis": [
+      {
+        "setor": "Divisão de Gestão de Pessoas"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "GESTÃO DE PESSOAS",
@@ -287,7 +427,13 @@
         "ACORDO COLETIVO"
       ]
     ],
-    "prazo": "Quando houver atualização"
+    "prazo": "Quando houver atualização",
+    "responsaveis": [
+      {
+        "setor": "Divisão de Gestão de Pessoas"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "GESTÃO DE PESSOAS",
@@ -301,7 +447,13 @@
         "ESTAGIARIOS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Divisão de Gestão de Pessoas"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "GESTÃO DE PESSOAS",
@@ -312,7 +464,13 @@
         "JETONS"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Departamento Financeiro"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "GESTÃO DE PESSOAS",
@@ -326,7 +484,13 @@
         "CURRICULO"
       ]
     ],
-    "prazo": "Quando houver alteração"
+    "prazo": "Quando houver alteração",
+    "responsaveis": [
+      {
+        "setor": "Divisão de Gestão de Pessoas"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "PRESTAÇÃO DE CONTAS",
@@ -338,7 +502,13 @@
       ]
     ],
     "prazo": "Anual",
-    "regra": "exercicio_anterior"
+    "regra": "exercicio_anterior",
+    "responsaveis": [
+      {
+        "setor": "Controladoria-Geral"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "PRESTAÇÃO DE CONTAS",
@@ -348,7 +518,13 @@
         "BOLETIM INFORMATIVO"
       ]
     ],
-    "prazo": "Trimestral"
+    "prazo": "Trimestral",
+    "responsaveis": [
+      {
+        "setor": "Assessoria de Comunicação"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "PEDIDOS DE INFORMAÇÃO",
@@ -359,7 +535,13 @@
         "ESIC"
       ]
     ],
-    "prazo": "Quando houver alteração"
+    "prazo": "Quando houver alteração",
+    "responsaveis": [
+      {
+        "setor": "Ouvidoria-Geral"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "PEDIDOS DE INFORMAÇÃO",
@@ -370,7 +552,13 @@
         "CARTILHA DA CGU PARA ACESSO A INFORMACAO"
       ]
     ],
-    "prazo": "Sem prazo definido no anexo"
+    "prazo": "Sem prazo definido no anexo",
+    "responsaveis": [
+      {
+        "setor": "Escritório de Gestão da Transparência"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "PEDIDOS DE INFORMAÇÃO",
@@ -382,7 +570,13 @@
         "RELATORIO DA OUVIDORIA"
       ]
     ],
-    "prazo": "Mensal"
+    "prazo": "Mensal",
+    "responsaveis": [
+      {
+        "setor": "Ouvidoria-Geral"
+      }
+    ],
+    "responsavel_confirmado": true
   },
   {
     "menu": "PEDIDOS DE INFORMAÇÃO",
@@ -393,7 +587,13 @@
         "FAQ"
       ]
     ],
-    "prazo": "Anual"
+    "prazo": "Anual",
+    "responsaveis": [
+      {
+        "setor": "Ouvidoria-Geral"
+      }
+    ],
+    "responsavel_confirmado": false
   },
   {
     "menu": "DADOS ABERTOS",
@@ -408,6 +608,12 @@
         "DADOS ABERTOS"
       ]
     ],
-    "prazo": "Quando houver atualização"
+    "prazo": "Quando houver atualização",
+    "responsaveis": [
+      {
+        "setor": "Escritório de Gestão da Transparência"
+      }
+    ],
+    "responsavel_confirmado": false
   }
 ]

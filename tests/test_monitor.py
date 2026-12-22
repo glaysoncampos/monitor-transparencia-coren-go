@@ -1,8 +1,9 @@
 from datetime import date
+import json
 import unittest
 from unittest.mock import patch
 import monitor
-from gerar_dashboard import renderizar
+from gerar_dashboard import listar_faltas, renderizar
 
 
 class MonitorTests(unittest.TestCase):
@@ -67,7 +68,7 @@ class MonitorTests(unittest.TestCase):
         item={'menu':'LICITAÇÕES','obrigacao_pdf':'Contratos','componentes':[['CONTRATOS']]}
         dados={'ano':2026,'verificado_em':'2026-10-05T17:00:00-03:00','portal':monitor.BASE,'fontes':[fonte],'resultados':[monitor.avaliar(item,[fonte],2026)]}
         html=renderizar(dados)
-        self.assertNotIn('<script>',html)
+        self.assertNotIn('<script>alert',html)
         self.assertIn('&lt;script&gt;',html)
 
 
@@ -155,6 +156,35 @@ class MonitorTests(unittest.TestCase):
         r=monitor.avaliar(item,[],2027,date(2027,2,1),[['VIAGENS','Diárias']])
         html=renderizar({'ano':2027,'verificado_em':'2027-02-01T08:00:00-03:00','portal':monitor.BASE,'fontes':[],'resultados':[r]})
         self.assertIn('Início do exercício',html)
+
+
+    def painel(self, **extra):
+        item=dict({'menu':'LICITAÇÕES','obrigacao_pdf':'Obras / Aquisições','componentes':[['OBRAS'],['AQUISICOES']],'prazo':'Quando houver'},**extra)
+        fonte=self.fonte('Obra setembro 2026',['LICITAÇÕES','Obras'])
+        r=monitor.avaliar(item,[fonte],2026,date(2026,12,21))
+        return r,renderizar({'ano':2026,'verificado_em':'2026-12-21T17:00:00-03:00','portal':monitor.BASE,'fontes':[fonte],'resultados':[r]})
+
+    def test_lista_apenas_o_componente_que_falta(self):
+        r,html=self.painel()
+        self.assertEqual([nome for nome,_ in listar_faltas(r)],['AQUISICOES'])
+        self.assertIn('data-status="parcial"',html)
+        self.assertIn('data-filtro="parcial"',html)
+
+    def test_responsavel_so_aparece_quando_preenchido(self):
+        self.assertNotIn('Quem deve enviar: <strong>',self.painel()[1])
+        html=self.painel(responsaveis=[{'setor':'Setor <X>','itens':'obras'}])[1]
+        self.assertIn('Setor &lt;X&gt;</strong> (obras)',html)
+        self.assertIn('Setor sugerido, a confirmar',html)
+        confirmado=self.painel(responsaveis=[{'setor':'Obras'}],responsavel_confirmado=True)[1]
+        self.assertNotIn('Setor sugerido, a confirmar',confirmado)
+        self.assertIn('<option>Obras</option>',confirmado)
+
+    def test_toda_obrigacao_tem_setor(self):
+        itens=json.loads((monitor.ROOT/'obrigacoes.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(itens),32)
+        for item in itens:
+            self.assertTrue(item['responsaveis'],item['obrigacao_pdf'])
+            self.assertIsInstance(item['responsavel_confirmado'],bool)
 
 
 if __name__=='__main__':unittest.main()
