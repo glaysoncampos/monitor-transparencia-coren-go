@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       ano:
-        description: 'Exercício da análise'
-        required: true
-        default: '2026'
+        description: 'Exercício da análise (vazio = automático; vira em 1º de fevereiro)'
+        required: false
+        default: ''
         type: string
   schedule:
     - cron: '0 11 * * *'
@@ -33,8 +33,8 @@ jobs:
 
       - name: Gerar dashboard atualizado
         env:
-          ANO_REFERENCIA: ${{ inputs.ano || '2026' }}
-        run: python gerar_dashboard.py --ano "$ANO_REFERENCIA"
+          ANO_REFERENCIA: ${{ inputs.ano }}
+        run: python gerar_dashboard.py ${ANO_REFERENCIA:+--ano "$ANO_REFERENCIA"}
 
       - name: Salvar dashboard no repositorio
         run: |
