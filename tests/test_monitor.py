@@ -1,4 +1,5 @@
 from datetime import date
+import json
 import unittest
 from unittest.mock import patch
 import monitor
@@ -170,8 +171,20 @@ class MonitorTests(unittest.TestCase):
         self.assertIn('data-filtro="parcial"',html)
 
     def test_responsavel_so_aparece_quando_preenchido(self):
-        self.assertNotIn('Quem deve enviar',self.painel()[1])
-        self.assertIn('Setor &lt;X&gt;',self.painel(responsavel='Setor <X>')[1])
+        self.assertNotIn('Quem deve enviar: <strong>',self.painel()[1])
+        html=self.painel(responsaveis=[{'setor':'Setor <X>','itens':'obras'}])[1]
+        self.assertIn('Setor &lt;X&gt;</strong> (obras)',html)
+        self.assertIn('Setor sugerido, a confirmar',html)
+        confirmado=self.painel(responsaveis=[{'setor':'Obras'}],responsavel_confirmado=True)[1]
+        self.assertNotIn('Setor sugerido, a confirmar',confirmado)
+        self.assertIn('<option>Obras</option>',confirmado)
+
+    def test_toda_obrigacao_tem_setor(self):
+        itens=json.loads((monitor.ROOT/'obrigacoes.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(itens),32)
+        for item in itens:
+            self.assertTrue(item['responsaveis'],item['obrigacao_pdf'])
+            self.assertIsInstance(item['responsavel_confirmado'],bool)
 
 
 if __name__=='__main__':unittest.main()
