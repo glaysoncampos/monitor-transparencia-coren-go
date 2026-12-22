@@ -133,4 +133,28 @@ class MonitorTests(unittest.TestCase):
             self.assertEqual({f['estado'] for f in monitor.coletar_atalhos()},{'erro'})
 
 
+    def test_exercicio_vira_em_fevereiro(self):
+        self.assertEqual(monitor.ano_referencia(date(2026,12,31)),2026)
+        self.assertEqual(monitor.ano_referencia(date(2027,1,31)),2026)
+        self.assertEqual(monitor.ano_referencia(date(2027,2,1)),2027)
+
+    def test_inicio_do_ano_aguarda_apenas_secao_que_ja_existia(self):
+        item={'menu':'VIAGENS','obrigacao_pdf':'Diárias','componentes':[['DIARIAS']],'prazo':'Mensal'}
+        antes=[['VIAGENS','Diárias','2026']]
+        status=lambda hoje,secoes: monitor.avaliar(item,[],2027,hoje,secoes)['status']
+        self.assertEqual(status(date(2027,2,1),antes),'aguardando')
+        self.assertEqual(status(date(2027,3,2),antes),'nao_identificado')
+        self.assertEqual(status(date(2027,2,1),[]),'nao_identificado')
+
+    def test_relatorio_de_gestao_aguarda_ate_marco(self):
+        self.assertTrue(monitor.aguardando_publicacao('Anual','exercicio_anterior',2027,date(2027,3,31)))
+        self.assertFalse(monitor.aguardando_publicacao('Anual','exercicio_anterior',2027,date(2027,4,1)))
+
+    def test_painel_exibe_aguardando(self):
+        item={'menu':'VIAGENS','obrigacao_pdf':'Diárias','componentes':[['DIARIAS']],'prazo':'Mensal'}
+        r=monitor.avaliar(item,[],2027,date(2027,2,1),[['VIAGENS','Diárias']])
+        html=renderizar({'ano':2027,'verificado_em':'2027-02-01T08:00:00-03:00','portal':monitor.BASE,'fontes':[],'resultados':[r]})
+        self.assertIn('Início do exercício',html)
+
+
 if __name__=='__main__':unittest.main()

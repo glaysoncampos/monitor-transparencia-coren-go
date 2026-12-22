@@ -65,6 +65,24 @@ def meses_esperados(ano, hoje):
     return esperados
 
 
+def hoje_brasilia():
+    return datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+
+
+def ano_referencia(hoje=None):
+    """Em janeiro o painel ainda fecha o exercício anterior; vira em 1º de fevereiro."""
+    hoje = hoje or hoje_brasilia()
+    return hoje.year - 1 if hoje.month == 1 else hoje.year
+
+
+def aguardando_publicacao(prazo, regra, ano, hoje):
+    """Verdadeiro enquanto o primeiro documento do exercício ainda não é cobrado pelo monitor."""
+    if regra == 'exercicio_anterior':
+        return hoje <= date(ano, 3, 31)
+    fim = {'Trimestral': date(ano, 3, 31), 'Semestral': date(ano, 6, 30)}.get(prazo, date(ano, 1, 31))
+    return hoje < fim + timedelta(days=TOLERANCIA_DIAS)
+
+
 def baixar_json(url):
     req = Request(url, headers={'Accept': 'application/json', 'User-Agent': 'CorenGO-MonitorTransparencia/2.0'})
     with urlopen(req, timeout=45) as resposta:
@@ -162,7 +180,7 @@ def coletar_fonte(fonte):
     tipo, url, endpoint = resolver_url(fonte['url_original'])
     resultado = dict(fonte, tipo=tipo, url=url, estado='ok', registros=[])
     if not endpoint:
-        resultado.update(estado='manual', motivo='Relatório interativo ou destino externo: selecionar 2026 e conferir o conteúdo.')
+        resultado.update(estado='manual', motivo='Relatório interativo ou destino externo: selecionar o exercício e conferir o conteúdo.')
         return resultado
     try:
         dados = get_json(endpoint)
@@ -252,8 +270,8 @@ def resumir_publicacoes(registros, ano):
     return texto + (f' Ano mais recente citado: {max(recentes)}.' if recentes else '')
 
 
-def avaliar(item, fontes, ano, hoje=None):
-    hoje = hoje or datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+def avaliar(item, fontes, ano, hoje=None, secoes_anteriores=()):
+    hoje = hoje or hoje_brasilia()
     regra = item.get('regra')
     componentes = []
     menus = {normalizar(item['menu'])}
@@ -285,6 +303,10 @@ def avaliar(item, fontes, ano, hoje=None):
             status = 'erro'
         elif pendencias:
             status = 'manual'
+        elif (not permanente(item, termos) and aguardando_publicacao(item.get('prazo'), regra, ano, hoje)
+              and any(normalizar(c[0]) in menus and corresponde(termos, ' / '.join(c[1:])) for c in secoes_anteriores)):
+            # Só para seções que já existiam no exercício anterior; as demais seguem como não identificadas.
+            status = 'aguardando'
         else:
             status = 'nao_identificado'
         faltantes = []
@@ -308,18 +330,23 @@ def avaliar(item, fontes, ano, hoje=None):
         status = 'erro'
     elif 'manual' in estados:
         status = 'manual'
+    elif 'aguardando' in estados:
+        status = 'aguardando'
     else:
         status = 'nao_identificado'
     return dict(item, status=status, componentes=componentes)
 
 
-def executar(ano=2026):
+def executar(ano=None, hoje=None):
+    hoje = hoje or hoje_brasilia()
+    ano = ano or ano_referencia(hoje)
     itens = get_json('menu')
     if not isinstance(itens, list) or len(itens) < 5 or not any(normalizar(x.get('label')) == 'INSTITUCIONAL' for x in itens):
         raise ValueError('Menu incompleto ou em formato inesperado. Resultado anterior preservado.')
     fontes = list(percorrer_menu(itens, ano))
     if len(fontes) < 20:
         raise ValueError('Menu sem seções suficientes. Resultado anterior preservado.')
+    secoes_anteriores = [f['caminho'] for f in percorrer_menu(itens, ano - 1)]
     # Consulta cada URL uma vez, preservando todos os caminhos em que ela aparece.
     # A descrição entra na chave: seções com a mesma URL podem ter textos diferentes.
     unicos = {(f['url_original'], f['descricao_menu']): f for f in fontes}
@@ -334,13 +361,13 @@ def executar(ano=2026):
     return {
         'ano': ano, 'verificado_em': datetime.now(ZoneInfo('America/Sao_Paulo')).isoformat(),
         'portal': BASE + '#publico/inicio', 'fontes': coletadas,
-        'resultados': [avaliar(item, coletadas, ano) for item in obrigacoes],
+        'resultados': [avaliar(item, coletadas, ano, hoje, secoes_anteriores) for item in obrigacoes],
     }
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--ano', type=int, default=2026)
+    parser.add_argument('--ano', type=int, default=ano_referencia())
     parser.add_argument('--saida', default='resultado.json')
     args = parser.parse_args()
     if not 2000 <= args.ano <= 2100:
